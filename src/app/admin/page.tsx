@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { 
   LogOut, FileText, Settings, Plus, Trash2, Edit2, Save, 
-  Type, Building2, Users, X 
+  Type, Building2, Users, X, KeyRound
 } from "lucide-react";
 
 export default function AdminDashboard() {
@@ -38,9 +38,14 @@ export default function AdminDashboard() {
   }, []);
 
   const checkUser = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) router.push("/login");
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) router.push("/login");
   };
+
+  const [senhaAlterada, setSenhaAlterada] = useState(false);
+  useEffect(() => {
+    setSenhaAlterada(new URLSearchParams(window.location.search).get("senha") === "alterada");
+  }, []);
 
   const fetchData = async () => {
     // 1. Buscar Textos
@@ -138,6 +143,9 @@ export default function AdminDashboard() {
           <Link href="/" className="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
             Ver Site
           </Link>
+          <Link href="/nova-senha" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm">
+            <KeyRound className="w-4 h-4" /> Alterar senha
+          </Link>
           <button onClick={handleLogout} className="flex items-center gap-2 bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm">
             <LogOut className="w-4 h-4" /> Sair
           </button>
@@ -145,6 +153,13 @@ export default function AdminDashboard() {
       </header>
 
       <div className="max-w-6xl mx-auto p-6">
+        {senhaAlterada && (
+          <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl flex justify-between items-center">
+            <span>Senha alterada com sucesso.</span>
+            <button onClick={() => setSenhaAlterada(false)} aria-label="Fechar"><X className="w-4 h-4" /></button>
+          </div>
+        )}
+
         {/* Navegação por Abas */}
         <div className="flex flex-wrap gap-2 mb-8 border-b border-gray-200 pb-4">
           <button onClick={() => setActiveTab("textos")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "textos" ? "bg-[#2d7a3e] text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
@@ -172,16 +187,16 @@ export default function AdminDashboard() {
                         <label className="text-sm font-medium text-gray-700 capitalize">{item.chave.replace(/_/g, ' ')}</label>
                       </div>
                       <div className="w-full md:w-2/3 flex gap-2">
-                        {editandoTexto?.id === item.id ? (
+                        {editandoTexto && editandoTexto.id === item.id ? (
                           <>
-                            <input 
-                              type="text" 
+                            <input
+                              type="text"
                               value={editandoTexto.valor}
-                              onChange={(e) => setEditandoTexto({...editandoTexto, valor: e.target.value})}
+                              onChange={(e) => setEditandoTexto({ id: item.id, valor: e.target.value })}
                               className="flex-1 p-2 border border-[#2d7a3e] rounded-lg focus:ring-2 focus:ring-[#2d7a3e] outline-none"
                               autoFocus
                             />
-                            <button onClick={() => handleSaveTexto(item.id, editandoTexto.valor)} className="bg-[#2d7a3e] text-white p-2 rounded-lg hover:bg-green-700">
+                            <button onClick={() => handleSaveTexto(item.id, editandoTexto.valor)} aria-label="Salvar" className="bg-[#2d7a3e] text-white p-2 rounded-lg hover:bg-green-700">
                               <Save className="w-4 h-4" />
                             </button>
                             <button onClick={() => setEditandoTexto(null)} className="bg-gray-200 text-gray-600 p-2 rounded-lg hover:bg-gray-300">

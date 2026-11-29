@@ -6,9 +6,10 @@ import { Lock, Mail, AlertCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function Login() {
-  const [email, setEmail] = useState("matssaengenharia@gmail.com");
-  const [password, setPassword] = useState("12345678");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const supabase = createClient();
@@ -29,12 +30,18 @@ export default function Login() {
   };
 
   const handleForgotPassword = async () => {
+    setError("");
+    setInfo("");
+    if (!email) {
+      setError("Digite seu email acima para receber o link de recuperação.");
+      return;
+    }
     setLoading(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/login`,
+      redirectTo: `${window.location.origin}/nova-senha`,
     });
-    if (error) setError("Erro ao enviar email.");
-    else alert("Link de recuperação enviado para seu email!");
+    if (error) setError("Erro ao enviar email. Tente novamente em alguns minutos.");
+    else setInfo("Se este email estiver cadastrado, você receberá um link para criar uma nova senha.");
     setLoading(false);
   };
 
@@ -56,12 +63,18 @@ export default function Login() {
           </div>
         )}
 
+        {info && (
+          <div className="mb-4 p-3 bg-green-50 text-green-700 text-sm rounded-lg">
+            {info}
+          </div>
+        )}
+
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required />
+              <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required />
             </div>
           </div>
 
@@ -69,7 +82,7 @@ export default function Login() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required />
+              <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required />
             </div>
           </div>
 
