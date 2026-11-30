@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, Mail, MessageCircle, Send } from "lucide-react";
 import { linkWhatsapp } from "@/utils/contato";
 
@@ -68,7 +69,8 @@ export default function OrcamentoModal({ whatsapp, email, servicos, servicoInici
         {texto}
       </button>
 
-      {isOpen && (
+      {/* Portal: renderiza no <body> para ficar por cima do menu fixo */}
+      {isOpen && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm text-left" onClick={fechar}>
           <div role="dialog" aria-modal="true" aria-labelledby="orcamento-titulo" className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <button onClick={fechar} className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors" aria-label="Fechar">
@@ -159,7 +161,8 @@ export default function OrcamentoModal({ whatsapp, email, servicos, servicoInici
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
