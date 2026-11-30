@@ -28,9 +28,8 @@ export default function SiteHeader() {
             {links.map((l) => (
               <a key={l.href} href={l.href} className="text-gray-600 hover:text-matssa-verde-escuro font-medium transition-colors">{l.label}</a>
             ))}
-            <Link href="/acompanhamento" className="text-matssa-azul hover:text-matssa-verde-escuro font-medium transition-colors">Acompanhar Obra</Link>
-            <Link href="/login" className="bg-matssa-azul hover:bg-matssa-azul-escuro text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-matssa-azul/20">
-              Área do Cliente
+            <Link href="/acompanhamento" className="bg-matssa-azul hover:bg-matssa-azul-escuro text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-matssa-azul/20">
+              Acompanhar Obra
             </Link>
           </div>
 
@@ -52,9 +51,8 @@ export default function SiteHeader() {
             {links.map((l) => (
               <a key={l.href} href={l.href} onClick={fechar} className="py-3 px-2 text-gray-700 font-medium border-b border-gray-50 hover:text-matssa-verde-escuro">{l.label}</a>
             ))}
-            <Link href="/acompanhamento" onClick={fechar} className="py-3 px-2 text-matssa-azul font-medium border-b border-gray-50">Acompanhar Obra</Link>
-            <Link href="/login" onClick={fechar} className="mt-4 text-center bg-matssa-azul hover:bg-matssa-azul-escuro text-white px-6 py-3 rounded-full font-semibold">
-              Área do Cliente
+            <Link href="/acompanhamento" onClick={fechar} className="mt-4 text-center bg-matssa-azul hover:bg-matssa-azul-escuro text-white px-6 py-3 rounded-full font-semibold">
+              Acompanhar Obra
             </Link>
           </div>
         </div>
