@@ -1,7 +1,7 @@
 // Portal do Cliente: fica no sistema de gestão (outro projeto Supabase).
 // URL e chave pública (anon) do sistema: são as mesmas que o próprio sistema
 // já entrega no navegador; não dão acesso a nada sem login.
-export const PORTAL_URL = 'https://meu-sistema-matssa.vercel.app/cliente'
+export const PORTAL_URL = 'https://sistema.matssa.com.br/cliente'
 export const SISTEMA_SUPABASE_URL = 'https://ebgimanyxvnnjexyante.supabase.co'
 export const SISTEMA_SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViZ2ltYW55eHZubmpleHlhbnRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzOTIyNTQsImV4cCI6MjA5NDk2ODI1NH0.qbC9RrBpwQaAPp7DhnEGtLmLxsdXqA2eYNZgadx2TTI'
