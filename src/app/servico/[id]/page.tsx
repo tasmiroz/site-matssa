@@ -7,7 +7,7 @@ import { createClient } from '@/utils/supabase/server'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import OrcamentoModal from '@/components/OrcamentoModal'
-import { montarContato } from '@/utils/contato'
+import { carregarTextosEContato } from '@/utils/site-dados'
 import { IconeServico } from '@/utils/icone-servico'
 
 type Params = { params: Promise<{ id: string }> }
@@ -37,14 +37,13 @@ export default async function ServicoPage({ params }: Params) {
   if (!servico) notFound()
 
   const supabase = await createClient()
-  const [{ data: imagens }, { data: faq }, { data: configData }, { data: todos }] = await Promise.all([
+  const [{ data: imagens }, { data: faq }, { textos, contato }, { data: todos }] = await Promise.all([
     supabase.from('servico_imagens').select('*').eq('servico_id', id).order('ordem', { ascending: true }),
     supabase.from('servico_faq').select('*').eq('servico_id', id).order('ordem', { ascending: true }),
-    supabase.from('config_empresa').select('chave, valor'),
+    carregarTextosEContato(supabase),
     supabase.from('servicos').select('titulo').eq('ativo', true).order('ordem', { ascending: true }),
   ])
 
-  const contato = montarContato(Object.fromEntries((configData ?? []).map((i) => [i.chave, i.valor])))
   const nomesServicos = (todos ?? []).map((s) => s.titulo as string)
 
   return (
@@ -113,7 +112,7 @@ export default async function ServicoPage({ params }: Params) {
           </div>
         </div>
       </main>
-      <SiteFooter contato={contato} />
+      <SiteFooter contato={contato} texto={textos.rodape_texto} />
     </>
   )
 }

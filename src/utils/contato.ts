@@ -4,6 +4,7 @@ export const CONTATO_PADRAO = {
   email: "matssaengenharia@gmail.com",
   endereco: "Av. Cel. Costa Araújo, 1617 - Bairro Fátima, Teresina/PI",
   cnpj: "44.286.191/0001-75",
+  instagram: "",
 };
 
 export type Contato = typeof CONTATO_PADRAO;
@@ -15,6 +16,7 @@ export function montarContato(config: Record<string, string | undefined>): Conta
     email: config.email_contato || CONTATO_PADRAO.email,
     endereco: config.endereco || CONTATO_PADRAO.endereco,
     cnpj: config.cnpj || CONTATO_PADRAO.cnpj,
+    instagram: /^https?:\/\//.test(config.instagram || "") ? config.instagram! : "",
   };
 }
 

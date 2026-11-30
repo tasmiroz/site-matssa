@@ -1,7 +1,15 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import { formatarTelefone, linkWhatsapp, type Contato } from "@/utils/contato";
 
-export default function SiteFooter({ contato }: { contato: Contato }) {
+const Instagram = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="2" y="2" width="20" height="20" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+  </svg>
+);
+
+export default function SiteFooter({ contato, texto }: { contato: Contato; texto: React.ReactNode }) {
   return (
     <footer className="bg-matssa-noite text-gray-300 py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,7 +17,12 @@ export default function SiteFooter({ contato }: { contato: Contato }) {
           <div className="md:col-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-matssa-branco.webp" alt="MATSSA Soluções Sustentáveis" width={220} height={88} className="h-16 w-auto mb-6" />
-            <p className="text-gray-400 max-w-sm">Energia que economiza e valoriza. Soluções completas em eficiência energética e manutenção elétrica.</p>
+            <p className="text-gray-400 max-w-sm">{texto}</p>
+            {contato.instagram && (
+              <a href={contato.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 text-gray-300 hover:text-matssa-verde" aria-label="Instagram da MATSSA">
+                <Instagram className="w-5 h-5" /> Instagram
+              </a>
+            )}
           </div>
           <div>
             <h4 className="text-white font-bold mb-6">Contato</h4>
