@@ -67,12 +67,12 @@ export default function NovaSenha() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
-        <Link href="/login" className="flex items-center gap-2 text-[#2d7a3e] hover:text-green-700 mb-6 transition-colors">
+        <Link href="/login" className="flex items-center gap-2 text-matssa-verde-escuro hover:text-matssa-verde-hover mb-6 transition-colors">
           <ArrowLeft className="w-5 h-5" /> Voltar
         </Link>
 
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-[#1e3a5f]">Nova senha</h1>
+          <h1 className="text-2xl font-bold text-matssa-azul">Nova senha</h1>
           <p className="text-gray-500 text-sm mt-2">Escolha uma senha forte, com pelo menos {MIN_LENGTH} caracteres.</p>
         </div>
 
@@ -83,7 +83,7 @@ export default function NovaSenha() {
             <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" /> Este link é inválido ou expirou.
             </div>
-            <Link href="/login" className="inline-block text-[#2d7a3e] font-semibold hover:underline">
+            <Link href="/login" className="inline-block text-matssa-verde-escuro font-semibold hover:underline">
               Pedir um novo link em &quot;Esqueceu a senha?&quot;
             </Link>
           </div>
@@ -102,7 +102,7 @@ export default function NovaSenha() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Nova senha</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required minLength={MIN_LENGTH} />
+                  <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-matssa-verde outline-none" required minLength={MIN_LENGTH} />
                 </div>
               </div>
 
@@ -110,11 +110,11 @@ export default function NovaSenha() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Repita a nova senha</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#2d7a3e] outline-none" required minLength={MIN_LENGTH} />
+                  <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-matssa-verde outline-none" required minLength={MIN_LENGTH} />
                 </div>
               </div>
 
-              <button type="submit" disabled={saving} className="w-full bg-[#1e3a5f] hover:bg-[#152a45] text-white font-bold py-3 rounded-xl transition-all disabled:opacity-50">
+              <button type="submit" disabled={saving} className="w-full bg-matssa-azul hover:bg-matssa-azul-escuro text-white font-bold py-3 rounded-xl transition-all disabled:opacity-50">
                 {saving ? "Salvando..." : "Salvar nova senha"}
               </button>
             </form>

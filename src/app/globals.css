@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* Cores da marca MATSSA (tiradas do logo) */
+@theme {
+  --color-matssa-verde: #98c458;        /* verde-folha do logo: fundos, destaques, botões com texto escuro */
+  --color-matssa-verde-claro: #eef6e3;  /* fundos suaves */
+  --color-matssa-verde-escuro: #4a7a1e; /* texto verde e botões com texto branco (contraste ok) */
+  --color-matssa-verde-hover: #3d6618;
+  --color-matssa-azul: #4060a8;         /* azul royal do logo: títulos, menu, botões */
+  --color-matssa-azul-escuro: #2e4a8a;  /* hover e gradientes */
+  --color-matssa-noite: #1b2a55;        /* texto sobre o verde, rodapé */
+  --color-matssa-cinza: #8b98a9;        /* "Soluções Sustentáveis": textos de apoio */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* o menu fixo não cobre o título ao clicar nos links */
+}
+
 /* CORREÇÃO: Desativar hifenização automática */
 * {
   -webkit-hyphens: none;

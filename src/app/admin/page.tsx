@@ -135,9 +135,9 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-[#1e3a5f] text-white p-4 flex justify-between items-center shadow-md sticky top-0 z-50">
+      <header className="bg-matssa-azul text-white p-4 flex justify-between items-center shadow-md sticky top-0 z-50">
         <h1 className="text-xl font-bold flex items-center gap-2">
-          <Settings className="w-5 h-5 text-green-400" /> Painel MATSSA
+          <Settings className="w-5 h-5 text-matssa-verde" /> Painel MATSSA
         </h1>
         <div className="flex gap-3">
           <Link href="/" className="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
@@ -162,13 +162,13 @@ export default function AdminDashboard() {
 
         {/* Navegação por Abas */}
         <div className="flex flex-wrap gap-2 mb-8 border-b border-gray-200 pb-4">
-          <button onClick={() => setActiveTab("textos")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "textos" ? "bg-[#2d7a3e] text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
+          <button onClick={() => setActiveTab("textos")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "textos" ? "bg-matssa-verde-escuro text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
             <Type className="w-4 h-4" /> Textos do Site
           </button>
-          <button onClick={() => setActiveTab("servicos")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "servicos" ? "bg-[#2d7a3e] text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
+          <button onClick={() => setActiveTab("servicos")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "servicos" ? "bg-matssa-verde-escuro text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
             <FileText className="w-4 h-4" /> Serviços ({servicos.length})
           </button>
-          <button onClick={() => setActiveTab("empresas")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "empresas" ? "bg-[#2d7a3e] text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
+          <button onClick={() => setActiveTab("empresas")} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${activeTab === "empresas" ? "bg-matssa-verde-escuro text-white" : "bg-white text-gray-600 hover:bg-gray-100"}`}>
             <Users className="w-4 h-4" /> Empresas Parceiras ({empresas.length})
           </button>
         </div>
@@ -176,10 +176,10 @@ export default function AdminDashboard() {
         {/* ================= ABA 1: TEXTOS DO SITE ================= */}
         {activeTab === "textos" && (
           <div className="space-y-8">
-            <h2 className="text-2xl font-bold text-[#1e3a5f]">Editar Textos do Site</h2>
+            <h2 className="text-2xl font-bold text-matssa-azul">Editar Textos do Site</h2>
             {Object.entries(textos).map(([secao, items]) => (
               <div key={secao} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-lg font-bold text-[#2d7a3e] mb-4 border-b pb-2">{secaoLabels[secao] || secao}</h3>
+                <h3 className="text-lg font-bold text-matssa-verde-escuro mb-4 border-b pb-2">{secaoLabels[secao] || secao}</h3>
                 <div className="space-y-4">
                   {items.map((item: any) => (
                     <div key={item.id} className="flex flex-col md:flex-row gap-4 items-start md:items-center">
@@ -193,10 +193,10 @@ export default function AdminDashboard() {
                               type="text"
                               value={editandoTexto.valor}
                               onChange={(e) => setEditandoTexto({ id: item.id, valor: e.target.value })}
-                              className="flex-1 p-2 border border-[#2d7a3e] rounded-lg focus:ring-2 focus:ring-[#2d7a3e] outline-none"
+                              className="flex-1 p-2 border border-matssa-verde rounded-lg focus:ring-2 focus:ring-matssa-verde outline-none"
                               autoFocus
                             />
-                            <button onClick={() => handleSaveTexto(item.id, editandoTexto.valor)} aria-label="Salvar" className="bg-[#2d7a3e] text-white p-2 rounded-lg hover:bg-green-700">
+                            <button onClick={() => handleSaveTexto(item.id, editandoTexto.valor)} aria-label="Salvar" className="bg-matssa-verde-escuro text-white p-2 rounded-lg hover:bg-matssa-verde-hover">
                               <Save className="w-4 h-4" />
                             </button>
                             <button onClick={() => setEditandoTexto(null)} className="bg-gray-200 text-gray-600 p-2 rounded-lg hover:bg-gray-300">
@@ -226,15 +226,15 @@ export default function AdminDashboard() {
         {activeTab === "servicos" && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-[#1e3a5f]">Gerenciar Serviços</h2>
-              <button onClick={() => { setShowServicoForm(true); setEditServico(null); setFormServico({ titulo: "", descricao: "", ordem: servicos.length + 1 }); }} className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg hover:bg-green-700">
+              <h2 className="text-2xl font-bold text-matssa-azul">Gerenciar Serviços</h2>
+              <button onClick={() => { setShowServicoForm(true); setEditServico(null); setFormServico({ titulo: "", descricao: "", ordem: servicos.length + 1 }); }} className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg hover:bg-matssa-verde-hover">
                 <Plus className="w-4 h-4" /> Novo Serviço
               </button>
             </div>
 
             {showServicoForm && (
-              <form onSubmit={handleSaveServico} className="bg-white p-6 rounded-xl shadow-sm border border-[#2d7a3e] space-y-4">
-                <h3 className="font-bold text-[#1e3a5f]">{editServico ? "Editar Serviço" : "Novo Serviço"}</h3>
+              <form onSubmit={handleSaveServico} className="bg-white p-6 rounded-xl shadow-sm border border-matssa-verde space-y-4">
+                <h3 className="font-bold text-matssa-azul">{editServico ? "Editar Serviço" : "Novo Serviço"}</h3>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
                   <input type="text" value={formServico.titulo} onChange={(e) => setFormServico({...formServico, titulo: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg" required />
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
                   <input type="number" value={formServico.ordem} onChange={(e) => setFormServico({...formServico, ordem: parseInt(e.target.value) || 0})} className="w-full p-3 border border-gray-300 rounded-lg" />
                 </div>
                 <div className="flex gap-3">
-                  <button type="submit" className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
+                  <button type="submit" className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
                   <button type="button" onClick={() => setShowServicoForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
                 </div>
               </form>
@@ -258,14 +258,14 @@ export default function AdminDashboard() {
               {servicos.map((servico) => (
                 <div key={servico.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-[#1e3a5f]">{servico.titulo}</h3>
+                    <h3 className="text-lg font-bold text-matssa-azul">{servico.titulo}</h3>
                     <p className="text-gray-600 text-sm">{servico.descricao}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button onClick={() => { setEditServico(servico); setFormServico({ titulo: servico.titulo, descricao: servico.descricao, ordem: servico.ordem }); setShowServicoForm(true); }} className="flex items-center gap-1 bg-blue-50 text-blue-600 px-3 py-2 rounded-lg hover:bg-blue-100 text-sm">
                       <Edit2 className="w-4 h-4" /> Editar
                     </button>
-                    <Link href={`/admin/servico/${servico.id}`} className="flex items-center gap-1 bg-[#2d7a3e] text-white px-3 py-2 rounded-lg hover:bg-green-700 text-sm">
+                    <Link href={`/admin/servico/${servico.id}`} className="flex items-center gap-1 bg-matssa-verde-escuro text-white px-3 py-2 rounded-lg hover:bg-matssa-verde-hover text-sm">
                       <FileText className="w-4 h-4" /> Imagens e FAQ
                     </Link>
                     <button onClick={() => handleDeleteServico(servico.id)} className="flex items-center gap-1 bg-red-50 text-red-600 px-3 py-2 rounded-lg hover:bg-red-100 text-sm">
@@ -282,15 +282,15 @@ export default function AdminDashboard() {
         {activeTab === "empresas" && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-[#1e3a5f]">Empresas que Confiam em Nós</h2>
-              <button onClick={() => { setShowEmpresaForm(true); setEditEmpresa(null); setFormEmpresa({ nome: "", logo_url: "", descricao: "", ordem: empresas.length + 1 }); }} className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg hover:bg-green-700">
+              <h2 className="text-2xl font-bold text-matssa-azul">Empresas que Confiam em Nós</h2>
+              <button onClick={() => { setShowEmpresaForm(true); setEditEmpresa(null); setFormEmpresa({ nome: "", logo_url: "", descricao: "", ordem: empresas.length + 1 }); }} className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg hover:bg-matssa-verde-hover">
                 <Plus className="w-4 h-4" /> Nova Empresa
               </button>
             </div>
 
             {showEmpresaForm && (
-              <form onSubmit={handleSaveEmpresa} className="bg-white p-6 rounded-xl shadow-sm border border-[#2d7a3e] space-y-4">
-                <h3 className="font-bold text-[#1e3a5f]">{editEmpresa ? "Editar Empresa" : "Nova Empresa Parceira"}</h3>
+              <form onSubmit={handleSaveEmpresa} className="bg-white p-6 rounded-xl shadow-sm border border-matssa-verde space-y-4">
+                <h3 className="font-bold text-matssa-azul">{editEmpresa ? "Editar Empresa" : "Nova Empresa Parceira"}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Nome da Empresa</label>
@@ -310,7 +310,7 @@ export default function AdminDashboard() {
                   <input type="number" value={formEmpresa.ordem} onChange={(e) => setFormEmpresa({...formEmpresa, ordem: parseInt(e.target.value) || 0})} className="w-full p-3 border border-gray-300 rounded-lg" />
                 </div>
                 <div className="flex gap-3">
-                  <button type="submit" className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
+                  <button type="submit" className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
                   <button type="button" onClick={() => setShowEmpresaForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
                 </div>
               </form>
@@ -320,7 +320,7 @@ export default function AdminDashboard() {
               {empresas.map((empresa) => (
                 <div key={empresa.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
                   <img src={empresa.logo_url} alt={empresa.nome} className="w-20 h-20 object-contain mb-4 bg-gray-50 p-2 rounded-lg" />
-                  <h3 className="font-bold text-[#1e3a5f] mb-2">{empresa.nome}</h3>
+                  <h3 className="font-bold text-matssa-azul mb-2">{empresa.nome}</h3>
                   <p className="text-gray-600 text-sm mb-4 flex-grow">{empresa.descricao}</p>
                   <div className="flex gap-2 w-full">
                     <button onClick={() => { setEditEmpresa(empresa); setFormEmpresa({ nome: empresa.nome, logo_url: empresa.logo_url, descricao: empresa.descricao, ordem: empresa.ordem }); setShowEmpresaForm(true); }} className="flex-1 flex items-center justify-center gap-1 bg-blue-50 text-blue-600 py-2 rounded-lg hover:bg-blue-100 text-sm">

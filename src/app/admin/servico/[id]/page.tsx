@@ -110,7 +110,7 @@ export default function ServicoAdminPage() {
         <p className="text-gray-600 mb-6">O ID passado na URL é: <strong>{String(params.id)}</strong></p>
         <button 
           onClick={() => router.push("/admin")} 
-          className="flex items-center gap-2 bg-[#1e3a5f] text-white px-6 py-3 rounded-lg hover:bg-[#152a45]"
+          className="flex items-center gap-2 bg-matssa-azul text-white px-6 py-3 rounded-lg hover:bg-matssa-azul-escuro"
         >
           <ArrowLeft className="w-5 h-5" /> Voltar ao Painel
         </button>
@@ -120,7 +120,7 @@ export default function ServicoAdminPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-[#1e3a5f] text-white p-4">
+      <header className="bg-matssa-azul text-white p-4">
         <div className="max-w-5xl mx-auto flex items-center gap-4">
           <button onClick={() => router.push("/admin")} className="p-2 hover:bg-white/10 rounded-lg">
             <ArrowLeft className="w-5 h-5" />
@@ -136,13 +136,13 @@ export default function ServicoAdminPage() {
         <div className="flex gap-4 mb-6 border-b border-gray-200">
           <button 
             onClick={() => setActiveTab("imagens")}
-            className={`flex items-center gap-2 px-4 py-3 font-semibold ${activeTab === "imagens" ? "text-[#2d7a3e] border-b-2 border-[#2d7a3e]" : "text-gray-600"}`}
+            className={`flex items-center gap-2 px-4 py-3 font-semibold ${activeTab === "imagens" ? "text-matssa-verde-escuro border-b-2 border-matssa-verde" : "text-gray-600"}`}
           >
             <ImageIcon className="w-5 h-5" /> Imagens ({imagens.length})
           </button>
           <button 
             onClick={() => setActiveTab("faq")}
-            className={`flex items-center gap-2 px-4 py-3 font-semibold ${activeTab === "faq" ? "text-[#2d7a3e] border-b-2 border-[#2d7a3e]" : "text-gray-600"}`}
+            className={`flex items-center gap-2 px-4 py-3 font-semibold ${activeTab === "faq" ? "text-matssa-verde-escuro border-b-2 border-matssa-verde" : "text-gray-600"}`}
           >
             <MessageSquare className="w-5 h-5" /> FAQ ({faq.length})
           </button>
@@ -151,15 +151,15 @@ export default function ServicoAdminPage() {
         {activeTab === "imagens" && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg font-bold text-[#1e3a5f]">Imagens do Serviço</h2>
-              <button onClick={() => setShowImgForm(true)} className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg hover:bg-green-700">
+              <h2 className="text-lg font-bold text-matssa-azul">Imagens do Serviço</h2>
+              <button onClick={() => setShowImgForm(true)} className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg hover:bg-matssa-verde-hover">
                 <Plus className="w-4 h-4" /> Adicionar Imagem
               </button>
             </div>
 
             {showImgForm && (
               <form onSubmit={handleAddImage} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
-                <h3 className="font-bold text-[#1e3a5f]">Nova Imagem</h3>
+                <h3 className="font-bold text-matssa-azul">Nova Imagem</h3>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">URL da Imagem</label>
                   <input type="text" value={imgForm.imagem_url} onChange={(e) => setImgForm({...imgForm, imagem_url: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg" placeholder="https://exemplo.com/imagem.jpg" required />
@@ -173,7 +173,7 @@ export default function ServicoAdminPage() {
                   <input type="number" value={imgForm.ordem} onChange={(e) => setImgForm({...imgForm, ordem: parseInt(e.target.value) || 0})} className="w-full p-3 border border-gray-300 rounded-lg" />
                 </div>
                 <div className="flex gap-3">
-                  <button type="submit" className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
+                  <button type="submit" className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
                   <button type="button" onClick={() => setShowImgForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
                 </div>
               </form>
@@ -200,15 +200,15 @@ export default function ServicoAdminPage() {
         {activeTab === "faq" && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg font-bold text-[#1e3a5f]">Perguntas Frequentes</h2>
-              <button onClick={() => setShowFaqForm(true)} className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg hover:bg-green-700">
+              <h2 className="text-lg font-bold text-matssa-azul">Perguntas Frequentes</h2>
+              <button onClick={() => setShowFaqForm(true)} className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg hover:bg-matssa-verde-hover">
                 <Plus className="w-4 h-4" /> Adicionar Pergunta
               </button>
             </div>
 
             {showFaqForm && (
               <form onSubmit={handleAddFaq} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
-                <h3 className="font-bold text-[#1e3a5f]">Nova Pergunta</h3>
+                <h3 className="font-bold text-matssa-azul">Nova Pergunta</h3>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Pergunta</label>
                   <input type="text" value={faqForm.pergunta} onChange={(e) => setFaqForm({...faqForm, pergunta: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg" required />
@@ -222,7 +222,7 @@ export default function ServicoAdminPage() {
                   <input type="number" value={faqForm.ordem} onChange={(e) => setFaqForm({...faqForm, ordem: parseInt(e.target.value) || 0})} className="w-full p-3 border border-gray-300 rounded-lg" />
                 </div>
                 <div className="flex gap-3">
-                  <button type="submit" className="flex items-center gap-2 bg-[#2d7a3e] text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
+                  <button type="submit" className="flex items-center gap-2 bg-matssa-verde-escuro text-white px-4 py-2 rounded-lg"><Save className="w-4 h-4" /> Salvar</button>
                   <button type="button" onClick={() => setShowFaqForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
                 </div>
               </form>
@@ -232,7 +232,7 @@ export default function ServicoAdminPage() {
               {faq.map((item) => (
                 <div key={item.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="font-bold text-[#1e3a5f]">{item.pergunta}</h3>
+                    <h3 className="font-bold text-matssa-azul">{item.pergunta}</h3>
                     <button onClick={() => handleDeleteFaq(item.id)} className="text-red-600 hover:text-red-700">
                       <Trash2 className="w-4 h-4" />
                     </button>
