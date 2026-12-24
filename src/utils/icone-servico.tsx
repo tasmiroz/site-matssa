@@ -1,8 +1,9 @@
 import { createElement } from "react";
-import { Zap, CloudLightning, Droplets, Flame, Sun, Lightbulb, PlugZap, BatteryCharging, Factory, FileCheck2, CircuitBoard, type LucideIcon } from "lucide-react";
+import { Zap, CloudLightning, Droplets, Flame, Sun, Lightbulb, PlugZap, BatteryCharging, Factory, FileCheck2, CircuitBoard, DraftingCompass, type LucideIcon } from "lucide-react";
 
 // Escolhe um ícone pelo título do serviço; serviços novos caem no raio (Zap)
 const regras: [RegExp, LucideIcon][] = [
+  [/projeto|\bbim\b/i, DraftingCompass],
   [/laudo/i, FileCheck2],
   [/quadro|painel|pain[eé]is/i, CircuitBoard],
   [/spda|para-?raio/i, CloudLightning],

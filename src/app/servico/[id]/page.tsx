@@ -48,8 +48,9 @@ export default async function ServicoPage({ params }: Params) {
   const lista = todos ?? []
   const nomesServicos = lista.map((s) => s.titulo as string)
   const secoes = SECOES_SERVICO.map((s) => ({ ...s, itens: linhas(servico[s.chave]) })).filter((s) => s.itens.length > 0)
-  const cartoes = secoes.filter((s) => s.chave !== 'entregas')
+  const cartoes = secoes.filter((s) => s.chave === 'itens' || s.chave === 'sinais')
   const entregas = secoes.find((s) => s.chave === 'entregas')
+  const etapas = secoes.find((s) => s.chave === 'etapas')
 
   // Os 3 serviços seguintes na ordem do site (volta ao início no fim da lista)
   const posicao = lista.findIndex((s) => s.id === servico.id)
@@ -105,6 +106,20 @@ export default async function ServicoPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {etapas && (
+            <section className="mb-12 mt-12">
+              <h2 className="text-2xl font-bold text-matssa-azul mb-8 border-l-4 border-matssa-verde pl-4">{etapas.titulo}</h2>
+              <ol className="space-y-5">
+                {etapas.itens.map((item, i) => (
+                  <li key={item} className="flex items-start gap-4 text-gray-700 leading-relaxed">
+                    <span aria-hidden className="w-9 h-9 rounded-full bg-matssa-azul text-white font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+                    <span className="pt-1">{item}</span>
+                  </li>
+                ))}
+              </ol>
             </section>
           )}
 

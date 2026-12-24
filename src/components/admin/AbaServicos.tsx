@@ -10,7 +10,7 @@ import { BotoesItem, mover } from "./ListaOrdenavel";
 import { useAviso } from "./Aviso";
 
 type Servico = { id: number; titulo: string; descricao: string; ordem: number; ativo: boolean } & Partial<Record<ChaveSecao, string | null>>;
-const vazio = { titulo: "", descricao: "", itens: "", sinais: "", entregas: "" };
+const vazio = { titulo: "", descricao: "", itens: "", sinais: "", entregas: "", etapas: "" };
 
 export default function AbaServicos({ supabase }: { supabase: SupabaseClient }) {
   const avisar = useAviso();
@@ -125,7 +125,7 @@ export default function AbaServicos({ supabase }: { supabase: SupabaseClient }) 
                 onSubir={() => reordenar(i, i - 1)}
                 onDescer={() => reordenar(i, i + 1)}
                 onAlternar={() => executar(() => atualizarLinha(supabase, "servicos", s.id, { ativo: !s.ativo }), s.ativo ? `"${s.titulo}" escondido do site.` : `"${s.titulo}" visível no site.`)}
-                onEditar={() => { setEditando(s.id); setForm({ titulo: s.titulo, descricao: s.descricao, itens: s.itens ?? "", sinais: s.sinais ?? "", entregas: s.entregas ?? "" }); }}
+                onEditar={() => { setEditando(s.id); setForm({ titulo: s.titulo, descricao: s.descricao, itens: s.itens ?? "", sinais: s.sinais ?? "", entregas: s.entregas ?? "", etapas: s.etapas ?? "" }); }}
                 onExcluir={() => {
                   if (confirm(`Excluir "${s.titulo}" de vez, com as fotos e perguntas dele?\n\nSe quiser só tirar do site, use "Visível/Escondido".`))
                     executar(() => apagarLinha(supabase, "servicos", s.id), "Serviço excluído.");

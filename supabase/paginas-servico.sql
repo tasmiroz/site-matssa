@@ -8,6 +8,7 @@ begin;
 alter table public.servicos add column if not exists itens    text;  -- "O que fazemos" (um item por linha)
 alter table public.servicos add column if not exists sinais   text;  -- "Quando chamar a MATSSA"
 alter table public.servicos add column if not exists entregas text;  -- "O que você recebe"
+alter table public.servicos add column if not exists etapas   text;  -- "Como funciona"
 
 -- Corrige o título que ficou com texto de teste
 update public.servicos set titulo = 'Instalações Elétricas Prediais' where id = 2 and titulo ilike '%iggual%';
@@ -23,7 +24,8 @@ Organização e identificação de circuitos'),
 Cheiro de queimado ou aquecimento em quadros e tomadas
 Luzes que piscam ou oscilam
 O prédio é antigo e a carga aumentou'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 2;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -50,7 +52,8 @@ Houve queda de raio, curto-circuito ou aquecimento em quadros
 O condomínio trocou de síndico ou vai fazer uma reforma'),
   entregas = coalesce(entregas, 'Laudo técnico assinado, com ART
 Lista do que está conforme e do que precisa ser corrigido
-Orçamento das correções, se quiser que a MATSSA execute')
+Orçamento das correções, se quiser que a MATSSA execute'),
+  etapas = coalesce(etapas, null)
 where titulo = 'Laudos Técnicos';
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -74,7 +77,8 @@ Montagem sob medida, conforme a necessidade de cada cliente'),
 O quadro atual não tem espaço para novos circuitos
 Motores ou bombas precisam de um comando próprio
 A conta de energia traz cobrança de energia reativa'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where titulo = 'Fabricação de Quadros Elétricos';
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -84,9 +88,43 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.titulo = 'Fabricação de Quadros Elétricos' and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 4. SPDA - Para-Raios
+-- 4. Projetos Elétricos e BIM
+insert into public.servicos (titulo, descricao, ordem, ativo)
+select 'Projetos Elétricos e BIM', 'Projetos elétricos planejados em 3D: a obra começa com tudo dimensionado, compatibilizado e com a lista de materiais pronta.', 4, true
+where not exists (select 1 from public.servicos where titulo = 'Projetos Elétricos e BIM');
 update public.servicos set
   ordem = case when itens is null then 4 else ordem end,
+  itens = coalesce(itens, 'Projeto elétrico predial, comercial e industrial
+Projeto de SPDA (para-raios) e aterramento
+Projeto de quadros elétricos e de comando
+Modelo 3D em BIM das instalações
+Compatibilização com arquitetura, estrutura e hidráulica'),
+  sinais = coalesce(sinais, 'Você vai construir, ampliar ou reformar
+O prédio não tem projeto elétrico ou ele está desatualizado
+Você quer saber o custo dos materiais antes de começar
+Já teve retrabalho porque uma tubulação cruzou com outra'),
+  entregas = coalesce(entregas, 'Plantas e diagramas para a execução
+Modelo 3D (BIM) das instalações
+Lista de materiais
+Memorial descritivo
+ART do projeto'),
+  etapas = coalesce(etapas, 'Você envia a planta ou o projeto de arquitetura. Se não existir, fazemos o levantamento no local.
+Definimos juntos as cargas, os pontos e as necessidades de uso.
+Modelamos as instalações em 3D e resolvemos as interferências com os outros projetos.
+Você revisa e aprova. Depois entregamos a documentação para a obra.')
+where titulo = 'Projetos Elétricos e BIM';
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O que é BIM?', 'É uma forma de projetar em um modelo 3D com informações de cada componente. Permite ver a instalação antes da obra e gerar plantas e lista de materiais a partir do mesmo modelo.', 1),
+    ('Qual a vantagem em relação ao projeto em 2D?', 'No modelo 3D fica visível quando um eletroduto cruza com uma viga ou uma tubulação. O ajuste é feito no computador, antes de virar quebra e retrabalho na obra.', 2),
+    ('A MATSSA também executa o projeto?', 'Sim. Fazemos a instalação e fabricamos os quadros elétricos, conforme a necessidade de cada obra.', 3)
+  ) as f(pergunta, resposta, ordem)
+where s.titulo = 'Projetos Elétricos e BIM' and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 5. SPDA - Para-Raios
+update public.servicos set
+  ordem = case when itens is null then 5 else ordem end,
   itens = coalesce(itens, 'Inspeção de captores, descidas e aterramento
 Medição de aterramento
 Manutenção e correção do sistema
@@ -96,7 +134,8 @@ Houve queda de raio na edificação ou por perto
 Há cabos soltos, rompidos ou com corrosão
 A cobertura passou por obra ou recebeu novos equipamentos'),
   entregas = coalesce(entregas, 'Laudo técnico assinado, com ART
-Lista do que está conforme e do que precisa ser corrigido')
+Lista do que está conforme e do que precisa ser corrigido'),
+  etapas = coalesce(etapas, null)
 where id = 3;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -106,9 +145,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 3 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 5. Bombas Hidráulicas
+-- 6. Bombas Hidráulicas
 update public.servicos set
-  ordem = case when itens is null then 5 else ordem end,
+  ordem = case when itens is null then 6 else ordem end,
   itens = coalesce(itens, 'Manutenção preventiva e corretiva
 Alinhamento de bomba e motor
 Verificação do quadro de comando
@@ -117,7 +156,8 @@ Instalação de bombas solares'),
 Falta de água ou queda de pressão
 Vazamento na bomba
 A bomba liga e desliga o tempo todo'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 4;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -127,9 +167,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 4 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 6. Sistemas de Incêndio
+-- 7. Sistemas de Incêndio
 update public.servicos set
-  ordem = case when itens is null then 6 else ordem end,
+  ordem = case when itens is null then 7 else ordem end,
   itens = coalesce(itens, 'Quadros de comando das bombas de incêndio
 Sistemas de detecção e alarme
 Bombas de incêndio
@@ -138,7 +178,8 @@ Hidrantes e sprinklers'),
 O sistema está há muito tempo sem teste
 A central de alarme indica falha
 A bomba não parte ou a rede perde pressão'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 5;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -148,9 +189,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 5 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 7. Energia Solar
+-- 8. Energia Solar
 update public.servicos set
-  ordem = case when itens is null then 7 else ordem end,
+  ordem = case when itens is null then 8 else ordem end,
   itens = coalesce(itens, 'Instalação de sistemas fotovoltaicos
 Limpeza dos módulos
 Inspeção e manutenção do sistema
@@ -159,7 +200,8 @@ Monitoramento da geração'),
 Os módulos estão sujos
 O inversor mostra erro ou desliga
 O sistema nunca passou por uma inspeção'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 6;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -169,9 +211,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 6 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 8. Eficiência Energética e Automação
+-- 9. Eficiência Energética e Automação
 update public.servicos set
-  ordem = case when itens is null then 8 else ordem end,
+  ordem = case when itens is null then 9 else ordem end,
   itens = coalesce(itens, 'Troca da iluminação por LED
 Sensores de presença e de luminosidade
 Automação da climatização
@@ -180,7 +222,8 @@ Integração de sistemas'),
 Luzes e ar-condicionado ficam ligados sem ninguém
 A iluminação ainda usa lâmpadas antigas
 Os equipamentos são ligados e desligados à mão'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 7;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -190,9 +233,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 7 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 9. Mobilidade Elétrica
+-- 10. Mobilidade Elétrica
 update public.servicos set
-  ordem = case when itens is null then 9 else ordem end,
+  ordem = case when itens is null then 10 else ordem end,
   itens = coalesce(itens, 'Instalação de wallboxes (carregadores)
 Infraestrutura elétrica para as vagas
 Gestão de carga entre vários carregadores
@@ -201,7 +244,8 @@ Avaliação da capacidade elétrica do prédio'),
 O condomínio quer definir uma solução para todas as vagas
 A empresa vai oferecer recarga a clientes ou à frota
 O carro está sendo carregado em tomada comum'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 8;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
@@ -211,9 +255,9 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   ) as f(pergunta, resposta, ordem)
 where s.id = 8 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
 
--- 10. Gestão de Energia com BESS
+-- 11. Gestão de Energia com BESS
 update public.servicos set
-  ordem = case when itens is null then 10 else ordem end,
+  ordem = case when itens is null then 11 else ordem end,
   itens = coalesce(itens, 'Baterias que guardam energia fora do horário de ponta
 Uso da energia guardada no horário de ponta, quando a tarifa é mais cara
 Redução dos picos de demanda
@@ -222,7 +266,8 @@ Integração com energia solar'),
 A empresa usa gerador só para fugir da ponta
 A demanda contratada é ultrapassada com frequência
 Sobra energia solar durante o dia'),
-  entregas = coalesce(entregas, null)
+  entregas = coalesce(entregas, null),
+  etapas = coalesce(etapas, null)
 where id = 9;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,

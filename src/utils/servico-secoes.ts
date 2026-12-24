@@ -4,6 +4,7 @@ export const SECOES_SERVICO = [
   { chave: 'itens', titulo: 'O que fazemos', dica: 'Trabalhos incluídos neste serviço.' },
   { chave: 'sinais', titulo: 'Quando chamar a MATSSA', dica: 'Situações que o cliente reconhece (ex.: "O disjuntor desarma com frequência").' },
   { chave: 'entregas', titulo: 'O que você recebe', dica: 'O que fica com o cliente no fim (ex.: "Laudo técnico com ART").' },
+  { chave: 'etapas', titulo: 'Como funciona', dica: 'Passo a passo do atendimento, na ordem.' },
 ] as const
 
 export type ChaveSecao = (typeof SECOES_SERVICO)[number]['chave']
