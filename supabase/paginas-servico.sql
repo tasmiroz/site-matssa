@@ -1,0 +1,239 @@
+-- =====================================================================
+-- Páginas de serviço da MATSSA: seções novas e conteúdo inicial
+-- Rodar no Supabase do SITE (site-matssa): SQL Editor → New query → Run
+-- Pode ser rodado de novo: só preenche o que está vazio e não apaga nada.
+-- =====================================================================
+begin;
+
+alter table public.servicos add column if not exists itens    text;  -- "O que fazemos" (um item por linha)
+alter table public.servicos add column if not exists sinais   text;  -- "Quando chamar a MATSSA"
+alter table public.servicos add column if not exists entregas text;  -- "O que você recebe"
+
+-- Corrige o título que ficou com texto de teste
+update public.servicos set titulo = 'Instalações Elétricas Prediais' where id = 2 and titulo ilike '%iggual%';
+
+-- 1. Instalações Elétricas Prediais
+update public.servicos set
+  ordem = case when itens is null then 1 else ordem end,
+  itens = coalesce(itens, 'Manutenção preventiva e corretiva das instalações
+Retrofit de quadros e circuitos antigos
+Readequação do padrão de entrada de energia
+Organização e identificação de circuitos'),
+  sinais = coalesce(sinais, 'Disjuntores que desarmam com frequência
+Cheiro de queimado ou aquecimento em quadros e tomadas
+Luzes que piscam ou oscilam
+O prédio é antigo e a carga aumentou'),
+  entregas = coalesce(entregas, null)
+where id = 2;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('Quando o quadro elétrico precisa ser trocado?', 'Aquecimento, disjuntores que desarmam sem motivo aparente, falta de identificação e falta de espaço para novos circuitos são os sinais mais comuns. Uma avaliação no local mostra se basta adequar ou se é preciso trocar.', 1),
+    ('É preciso desligar a energia do prédio inteiro?', 'Depende do serviço. Quando o desligamento é necessário, ele é combinado antes com o responsável.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 2 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 2. Laudos Técnicos
+insert into public.servicos (titulo, descricao, ordem, ativo)
+select 'Laudos Técnicos', 'Laudos elétricos com ART, emitidos por engenheiro responsável, para condomínios, empresas e indústrias.', 2, true
+where not exists (select 1 from public.servicos where titulo = 'Laudos Técnicos');
+update public.servicos set
+  ordem = case when itens is null then 2 else ordem end,
+  itens = coalesce(itens, 'SPDA (para-raios): inspeção e conformidade com a NBR 5419
+Instalações elétricas: avaliação conforme a NBR 5410
+Subestação: condições dos equipamentos e da instalação
+Medição de aterramento: resistência medida em campo
+Termografia de quadros elétricos: encontra pontos de aquecimento antes que causem uma falha'),
+  sinais = coalesce(sinais, 'A seguradora, o Corpo de Bombeiros ou uma auditoria pediu
+O laudo anterior venceu ou não existe
+Houve queda de raio, curto-circuito ou aquecimento em quadros
+O condomínio trocou de síndico ou vai fazer uma reforma'),
+  entregas = coalesce(entregas, 'Laudo técnico assinado, com ART
+Lista do que está conforme e do que precisa ser corrigido
+Orçamento das correções, se quiser que a MATSSA execute')
+where titulo = 'Laudos Técnicos';
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O que é a ART?', 'É a Anotação de Responsabilidade Técnica, registrada no CREA. Identifica o engenheiro que responde pelo serviço.', 1),
+    ('Vocês também fazem as correções?', 'Sim. Podemos corrigir o que o laudo apontar.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.titulo = 'Laudos Técnicos' and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 3. Fabricação de Quadros Elétricos
+insert into public.servicos (titulo, descricao, ordem, ativo)
+select 'Fabricação de Quadros Elétricos', 'Quadros elétricos, quadros de comando e bancos de capacitores fabricados conforme a necessidade do cliente.', 3, true
+where not exists (select 1 from public.servicos where titulo = 'Fabricação de Quadros Elétricos');
+update public.servicos set
+  ordem = case when itens is null then 3 else ordem end,
+  itens = coalesce(itens, 'Quadros elétricos de distribuição
+Quadros de comando elétrico
+Quadros para banco de capacitores
+Montagem sob medida, conforme a necessidade de cada cliente'),
+  sinais = coalesce(sinais, 'Uma obra ou ampliação precisa de um quadro novo
+O quadro atual não tem espaço para novos circuitos
+Motores ou bombas precisam de um comando próprio
+A conta de energia traz cobrança de energia reativa'),
+  entregas = coalesce(entregas, null)
+where titulo = 'Fabricação de Quadros Elétricos';
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O quadro é feito sob medida?', 'Sim. Fabricamos conforme a necessidade do cliente: carga, número de circuitos, tipo de comando e espaço disponível.', 1),
+    ('Para que serve um banco de capacitores?', 'Ele corrige o fator de potência da instalação e ajuda a evitar a cobrança de energia reativa excedente na conta de energia.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.titulo = 'Fabricação de Quadros Elétricos' and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 4. SPDA - Para-Raios
+update public.servicos set
+  ordem = case when itens is null then 4 else ordem end,
+  itens = coalesce(itens, 'Inspeção de captores, descidas e aterramento
+Medição de aterramento
+Manutenção e correção do sistema
+Laudo de conformidade com a NBR 5419'),
+  sinais = coalesce(sinais, 'O prédio não tem laudo ou o laudo venceu
+Houve queda de raio na edificação ou por perto
+Há cabos soltos, rompidos ou com corrosão
+A cobertura passou por obra ou recebeu novos equipamentos'),
+  entregas = coalesce(entregas, 'Laudo técnico assinado, com ART
+Lista do que está conforme e do que precisa ser corrigido')
+where id = 3;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('De quanto em quanto tempo o SPDA deve ser inspecionado?', 'A NBR 5419 define os prazos conforme o tipo de edificação e o ambiente. Também é recomendado inspecionar depois de reformas ou de uma descarga atmosférica. Consulte nossa equipe sobre o prazo do seu prédio.', 1),
+    ('O para-raios protege os aparelhos eletrônicos?', 'O para-raios protege a estrutura do prédio. Para os aparelhos, são necessários também dispositivos de proteção contra surtos (DPS) nos quadros.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 3 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 5. Bombas Hidráulicas
+update public.servicos set
+  ordem = case when itens is null then 5 else ordem end,
+  itens = coalesce(itens, 'Manutenção preventiva e corretiva
+Alinhamento de bomba e motor
+Verificação do quadro de comando
+Instalação de bombas solares'),
+  sinais = coalesce(sinais, 'Ruído ou vibração fora do normal
+Falta de água ou queda de pressão
+Vazamento na bomba
+A bomba liga e desliga o tempo todo'),
+  entregas = coalesce(entregas, null)
+where id = 4;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('Por que fazer manutenção preventiva nas bombas?', 'Porque a parada costuma acontecer quando o prédio mais precisa de água. A preventiva identifica o desgaste antes e permite programar o reparo.', 1),
+    ('O que é uma bomba solar?', 'É uma bomba alimentada por painéis fotovoltaicos. É uma opção para poços e locais onde a energia é cara ou não chega.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 4 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 6. Sistemas de Incêndio
+update public.servicos set
+  ordem = case when itens is null then 6 else ordem end,
+  itens = coalesce(itens, 'Quadros de comando das bombas de incêndio
+Sistemas de detecção e alarme
+Bombas de incêndio
+Hidrantes e sprinklers'),
+  sinais = coalesce(sinais, 'A vistoria do Corpo de Bombeiros está próxima
+O sistema está há muito tempo sem teste
+A central de alarme indica falha
+A bomba não parte ou a rede perde pressão'),
+  entregas = coalesce(entregas, null)
+where id = 5;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O que é verificado na manutenção?', 'O comando e a partida das bombas, a detecção e o alarme, os hidrantes e os sprinklers. O que não estiver funcionando é apontado para correção.', 1),
+    ('Vocês emitem o AVCB?', 'O AVCB é emitido pelo Corpo de Bombeiros. O nosso trabalho é deixar os sistemas em condições de funcionamento para a vistoria.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 5 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 7. Energia Solar
+update public.servicos set
+  ordem = case when itens is null then 7 else ordem end,
+  itens = coalesce(itens, 'Instalação de sistemas fotovoltaicos
+Limpeza dos módulos
+Inspeção e manutenção do sistema
+Monitoramento da geração'),
+  sinais = coalesce(sinais, 'A geração caiu e a conta voltou a subir
+Os módulos estão sujos
+O inversor mostra erro ou desliga
+O sistema nunca passou por uma inspeção'),
+  entregas = coalesce(entregas, null)
+where id = 6;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('A limpeza dos módulos faz diferença?', 'Sim. Poeira e sujeira diminuem a luz que chega às células e reduzem a geração. A frequência ideal depende do local.', 1),
+    ('Vocês atendem sistemas instalados por outra empresa?', 'Fale com a nossa equipe e conte como é o seu sistema. Avaliamos a situação e indicamos o que precisa ser feito.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 6 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 8. Eficiência Energética e Automação
+update public.servicos set
+  ordem = case when itens is null then 8 else ordem end,
+  itens = coalesce(itens, 'Troca da iluminação por LED
+Sensores de presença e de luminosidade
+Automação da climatização
+Integração de sistemas'),
+  sinais = coalesce(sinais, 'A conta de energia sobe sem motivo claro
+Luzes e ar-condicionado ficam ligados sem ninguém
+A iluminação ainda usa lâmpadas antigas
+Os equipamentos são ligados e desligados à mão'),
+  entregas = coalesce(entregas, null)
+where id = 7;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('Em quanto tempo o investimento se paga?', 'Depende do consumo atual, das horas de uso e da tarifa. Com a conta de energia e uma visita, dá para estimar o retorno antes de começar.', 1),
+    ('Por onde começar?', 'Normalmente pelo que fica mais tempo ligado: iluminação das áreas comuns e climatização.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 7 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 9. Mobilidade Elétrica
+update public.servicos set
+  ordem = case when itens is null then 9 else ordem end,
+  itens = coalesce(itens, 'Instalação de wallboxes (carregadores)
+Infraestrutura elétrica para as vagas
+Gestão de carga entre vários carregadores
+Avaliação da capacidade elétrica do prédio'),
+  sinais = coalesce(sinais, 'Um morador ou funcionário comprou um carro elétrico
+O condomínio quer definir uma solução para todas as vagas
+A empresa vai oferecer recarga a clientes ou à frota
+O carro está sendo carregado em tomada comum'),
+  entregas = coalesce(entregas, null)
+where id = 8;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O prédio aguenta vários carregadores?', 'É preciso avaliar a carga disponível. Com a gestão de carga, os carregadores dividem a potência entre si para não sobrecarregar a instalação.', 1),
+    ('Posso carregar o carro em uma tomada comum?', 'O recomendado é um circuito exclusivo, dimensionado para a recarga, que mantém corrente alta por muitas horas.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 8 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+-- 10. Gestão de Energia com BESS
+update public.servicos set
+  ordem = case when itens is null then 10 else ordem end,
+  itens = coalesce(itens, 'Baterias que guardam energia fora do horário de ponta
+Uso da energia guardada no horário de ponta, quando a tarifa é mais cara
+Redução dos picos de demanda
+Integração com energia solar'),
+  sinais = coalesce(sinais, 'O consumo no horário de ponta pesa na conta
+A empresa usa gerador só para fugir da ponta
+A demanda contratada é ultrapassada com frequência
+Sobra energia solar durante o dia'),
+  entregas = coalesce(entregas, null)
+where id = 9;
+insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
+select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
+  (values
+    ('O que é BESS?', 'É a sigla em inglês para sistema de armazenamento de energia em baterias. Na prática, guarda energia quando ela é mais barata para usar quando é mais cara.', 1),
+    ('Para quem compensa?', 'Principalmente para empresas com tarifa horária e consumo relevante no horário de ponta. A análise da conta de energia mostra se vale a pena.', 2)
+  ) as f(pergunta, resposta, ordem)
+where s.id = 9 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+
+commit;
+
+select s.ordem, s.titulo, s.ativo, s.itens is not null as tem_itens,
+       (select count(*) from public.servico_faq f where f.servico_id = s.id) as perguntas
+  from public.servicos s order by s.ordem;

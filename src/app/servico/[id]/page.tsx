@@ -2,13 +2,14 @@ import { cache } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ChevronDown } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, FileCheck2 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/server'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import OrcamentoModal from '@/components/OrcamentoModal'
 import { carregarTextosEContato } from '@/utils/site-dados'
 import { IconeServico } from '@/utils/icone-servico'
+import { SECOES_SERVICO, linhas } from '@/utils/servico-secoes'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -41,10 +42,18 @@ export default async function ServicoPage({ params }: Params) {
     supabase.from('servico_imagens').select('*').eq('servico_id', id).order('ordem', { ascending: true }),
     supabase.from('servico_faq').select('*').eq('servico_id', id).order('ordem', { ascending: true }),
     carregarTextosEContato(supabase),
-    supabase.from('servicos').select('titulo').eq('ativo', true).order('ordem', { ascending: true }),
+    supabase.from('servicos').select('id, titulo, descricao').eq('ativo', true).order('ordem', { ascending: true }),
   ])
 
-  const nomesServicos = (todos ?? []).map((s) => s.titulo as string)
+  const lista = todos ?? []
+  const nomesServicos = lista.map((s) => s.titulo as string)
+  const secoes = SECOES_SERVICO.map((s) => ({ ...s, itens: linhas(servico[s.chave]) })).filter((s) => s.itens.length > 0)
+  const cartoes = secoes.filter((s) => s.chave !== 'entregas')
+  const entregas = secoes.find((s) => s.chave === 'entregas')
+
+  // Os 3 serviços seguintes na ordem do site (volta ao início no fim da lista)
+  const posicao = lista.findIndex((s) => s.id === servico.id)
+  const outros = [...lista.slice(posicao + 1), ...lista.slice(0, Math.max(posicao, 0))].slice(0, 3)
 
   return (
     <>
@@ -55,7 +64,7 @@ export default async function ServicoPage({ params }: Params) {
             <ArrowLeft className="w-5 h-5" /> Voltar para Serviços
           </Link>
 
-          <header className="mb-12 flex flex-col sm:flex-row gap-6 sm:items-center">
+          <header className="mb-10 flex flex-col sm:flex-row gap-6 sm:items-center">
             <div className="w-20 h-20 rounded-3xl bg-matssa-verde text-matssa-noite flex items-center justify-center flex-shrink-0 shadow-lg shadow-matssa-verde/30">
               <IconeServico titulo={servico.titulo} className="w-10 h-10" />
             </div>
@@ -65,9 +74,43 @@ export default async function ServicoPage({ params }: Params) {
             </div>
           </header>
 
+          {cartoes.length > 0 && (
+            <div className={`grid grid-cols-1 gap-6 mb-8 ${cartoes.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {cartoes.map((s) => (
+                <section key={s.chave} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+                  <h2 className="text-xl font-bold text-matssa-azul mb-5">{s.titulo}</h2>
+                  <ul className="space-y-3">
+                    {s.itens.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-gray-700 leading-relaxed">
+                        {s.chave === 'itens'
+                          ? <Check aria-hidden className="w-5 h-5 mt-0.5 text-matssa-verde-escuro flex-shrink-0" />
+                          : <span aria-hidden className="w-2 h-2 mt-2 mx-1.5 rounded-full bg-matssa-azul flex-shrink-0" />}
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {entregas && (
+            <section className="bg-matssa-verde-claro rounded-2xl p-6 md:p-8 mb-8">
+              <h2 className="text-xl font-bold text-matssa-azul mb-5">{entregas.titulo}</h2>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+                {entregas.itens.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-gray-700 leading-relaxed">
+                    <FileCheck2 aria-hidden className="w-5 h-5 mt-0.5 text-matssa-verde-escuro flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {imagens && imagens.length > 0 && (
             <section className="mb-16">
-              <h2 className="text-2xl font-bold text-matssa-azul mb-8 border-l-4 border-matssa-verde pl-4">Galeria e Detalhes</h2>
+              <h2 className="text-2xl font-bold text-matssa-azul mb-8 border-l-4 border-matssa-verde pl-4">Fotos de serviços realizados</h2>
               <div className="space-y-12">
                 {imagens.map((img) => (
                   <div key={img.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -110,6 +153,24 @@ export default async function ServicoPage({ params }: Params) {
             </p>
             <OrcamentoModal whatsapp={contato.whatsapp} email={contato.email} servicos={nomesServicos} servicoInicial={servico.titulo} variante="verde" />
           </div>
+
+          {outros.length > 0 && (
+            <section className="mt-16">
+              <h2 className="text-2xl font-bold text-matssa-azul mb-6">Outros serviços</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {outros.map((s) => (
+                  <Link key={s.id} href={`/servico/${s.id}`} className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-shadow p-6 flex flex-col">
+                    <IconeServico titulo={s.titulo} className="w-7 h-7 text-matssa-verde-escuro mb-4" />
+                    <h3 className="font-bold text-matssa-azul mb-2">{s.titulo}</h3>
+                    <p className="text-sm text-gray-600 mb-4 flex-grow">{s.descricao}</p>
+                    <span className="text-matssa-verde-escuro font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Saiba mais <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </main>
       <SiteFooter contato={contato} texto={textos.rodape_texto} />
