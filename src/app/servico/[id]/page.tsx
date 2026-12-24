@@ -81,7 +81,7 @@ export default async function ServicoPage({ params }: Params) {
             <figure className="mb-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ilustrativa.src} alt="" width={1200} height={675} className="w-full h-56 md:h-80 object-cover rounded-2xl" />
-              <figcaption className="text-xs text-gray-500 mt-2">Imagem ilustrativa. Foto: {ilustrativa.autor} / Unsplash</figcaption>
+              <figcaption className="text-xs text-gray-500 mt-2">Foto: {ilustrativa.autor} / Unsplash</figcaption>
             </figure>
           )}
 

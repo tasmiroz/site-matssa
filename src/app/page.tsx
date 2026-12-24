@@ -26,7 +26,7 @@ export default async function Home() {
   const fotoDe = (s: { id: number; titulo: string }) => {
     const real = fotosData?.find((f) => f.servico_id === s.id)?.imagem_url as string | undefined
     const src = real ?? imagemIlustrativa(s.titulo)?.src
-    return src ? { src, ilustrativa: !real } : null
+    return src ? { src } : null
   }
   const nomesServicos = servicos.map((s) => s.titulo as string)
 
@@ -101,7 +101,6 @@ export default async function Home() {
                     <div className="relative h-44 overflow-hidden bg-gray-200">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={foto.src} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      {foto.ilustrativa && <span className="absolute bottom-2 right-2 bg-black/60 text-white text-[11px] px-2 py-0.5 rounded">Imagem ilustrativa</span>}
                     </div>
                   ) : (
                     <div className="h-2 bg-gradient-to-r from-matssa-azul to-matssa-verde"></div>
