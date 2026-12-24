@@ -7,19 +7,27 @@ import SiteFooter from '@/components/SiteFooter'
 import { EdicaoProvider, Editavel } from '@/components/edicao/Edicao'
 import { formatarTelefone, linkWhatsapp } from '@/utils/contato'
 import { IconeServico } from '@/utils/icone-servico'
+import { imagemIlustrativa } from '@/utils/imagem-servico'
 import { infoCampo, NUM_DIFERENCIAIS } from '@/utils/conteudo'
 import { carregarTextosEContato } from '@/utils/site-dados'
 
 export default async function Home() {
   const supabase = await createClient()
 
-  const [{ textos, contato }, { data: servicosData }, { data: empresasData }] = await Promise.all([
+  const [{ textos, contato }, { data: servicosData }, { data: empresasData }, { data: fotosData }] = await Promise.all([
     carregarTextosEContato(supabase),
     supabase.from('servicos').select('id, titulo, descricao').eq('ativo', true).order('ordem', { ascending: true }),
     supabase.from('empresas_parceiras').select('id, nome, logo_url, descricao').eq('ativo', true).order('ordem', { ascending: true }),
+    supabase.from('servico_imagens').select('servico_id, imagem_url').order('ordem', { ascending: true }),
   ])
 
   const servicos = servicosData ?? []
+  // Foto do cartão: a primeira foto real do serviço; sem ela, a ilustrativa
+  const fotoDe = (s: { id: number; titulo: string }) => {
+    const real = fotosData?.find((f) => f.servico_id === s.id)?.imagem_url as string | undefined
+    const src = real ?? imagemIlustrativa(s.titulo)?.src
+    return src ? { src, ilustrativa: !real } : null
+  }
   const nomesServicos = servicos.map((s) => s.titulo as string)
 
   // Texto editável no modo edição (e texto normal para os visitantes)
@@ -39,6 +47,8 @@ export default async function Home() {
 
         {/* ================= HERO (INÍCIO) ================= */}
         <section id="inicio" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-to-br from-matssa-azul-escuro via-matssa-azul to-matssa-verde-escuro">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/obras/topo.webp" alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity" />
           <div aria-hidden className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-matssa-verde/25 blur-3xl"></div>
           <div aria-hidden className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
 
@@ -78,9 +88,19 @@ export default async function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {servicos.map((servico) => (
+              {servicos.map((servico) => {
+                const foto = fotoDe(servico)
+                return (
                 <Link key={servico.id} href={`/servico/${servico.id}`} className="bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 group overflow-hidden flex flex-col h-full">
-                  <div className="h-2 bg-gradient-to-r from-matssa-azul to-matssa-verde"></div>
+                  {foto ? (
+                    <div className="relative h-44 overflow-hidden bg-gray-200">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={foto.src} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      {foto.ilustrativa && <span className="absolute bottom-2 right-2 bg-black/60 text-white text-[11px] px-2 py-0.5 rounded">Imagem ilustrativa</span>}
+                    </div>
+                  ) : (
+                    <div className="h-2 bg-gradient-to-r from-matssa-azul to-matssa-verde"></div>
+                  )}
                   <div className="p-6 flex flex-col flex-grow">
                     <div className="w-14 h-14 rounded-2xl bg-matssa-verde-claro text-matssa-verde-escuro flex items-center justify-center mb-5 group-hover:bg-matssa-verde group-hover:text-matssa-noite transition-colors">
                       <IconeServico titulo={servico.titulo} className="w-7 h-7" />
@@ -92,7 +112,8 @@ export default async function Home() {
                     </span>
                   </div>
                 </Link>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

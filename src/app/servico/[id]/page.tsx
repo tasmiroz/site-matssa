@@ -9,6 +9,7 @@ import SiteFooter from '@/components/SiteFooter'
 import OrcamentoModal from '@/components/OrcamentoModal'
 import { carregarTextosEContato } from '@/utils/site-dados'
 import { IconeServico } from '@/utils/icone-servico'
+import { imagemIlustrativa } from '@/utils/imagem-servico'
 import { SECOES_SERVICO, linhas } from '@/utils/servico-secoes'
 
 type Params = { params: Promise<{ id: string }> }
@@ -45,6 +46,7 @@ export default async function ServicoPage({ params }: Params) {
     supabase.from('servicos').select('id, titulo, descricao').eq('ativo', true).order('ordem', { ascending: true }),
   ])
 
+  const ilustrativa = imagens?.length ? null : imagemIlustrativa(servico.titulo)
   const lista = todos ?? []
   const nomesServicos = lista.map((s) => s.titulo as string)
   const secoes = SECOES_SERVICO.map((s) => ({ ...s, itens: linhas(servico[s.chave]) })).filter((s) => s.itens.length > 0)
@@ -74,6 +76,14 @@ export default async function ServicoPage({ params }: Params) {
               <p className="text-xl text-gray-600 leading-relaxed">{servico.descricao}</p>
             </div>
           </header>
+
+          {ilustrativa && (
+            <figure className="mb-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ilustrativa.src} alt="" width={1200} height={675} className="w-full h-56 md:h-80 object-cover rounded-2xl" />
+              <figcaption className="text-xs text-gray-500 mt-2">Imagem ilustrativa. Foto: {ilustrativa.autor} / Unsplash</figcaption>
+            </figure>
+          )}
 
           {cartoes.length > 0 && (
             <div className={`grid grid-cols-1 gap-6 mb-8 ${cartoes.length > 1 ? 'md:grid-cols-2' : ''}`}>
@@ -126,19 +136,13 @@ export default async function ServicoPage({ params }: Params) {
           {imagens && imagens.length > 0 && (
             <section className="mb-16">
               <h2 className="text-2xl font-bold text-matssa-azul mb-8 border-l-4 border-matssa-verde pl-4">Fotos de serviços realizados</h2>
-              <div className="space-y-12">
+              <div className="columns-1 md:columns-2 gap-6">
                 {imagens.map((img) => (
-                  <div key={img.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="aspect-video w-full bg-gray-200 overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={img.imagem_url} alt={img.legenda || servico.titulo} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-                    </div>
-                    {img.legenda && (
-                      <div className="p-6 bg-gray-50 border-t border-gray-100">
-                        <p className="text-gray-700 leading-relaxed italic">{img.legenda}</p>
-                      </div>
-                    )}
-                  </div>
+                  <figure key={img.id} className="mb-6 break-inside-avoid bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={img.imagem_url} alt={img.legenda || servico.titulo} loading="lazy" className="w-full h-auto bg-gray-200" />
+                    {img.legenda && <figcaption className="p-4 text-sm text-gray-700 leading-relaxed">{img.legenda}</figcaption>}
+                  </figure>
                 ))}
               </div>
             </section>

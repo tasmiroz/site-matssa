@@ -87,6 +87,13 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
     ('Para que serve um banco de capacitores?', 'Ele corrige o fator de potência da instalação e ajuda a evitar a cobrança de energia reativa excedente na conta de energia.', 2)
   ) as f(pergunta, resposta, ordem)
 where s.titulo = 'Fabricação de Quadros Elétricos' and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+insert into public.servico_imagens (servico_id, imagem_url, legenda, ordem)
+select s.id, f.url, f.legenda, f.ordem from public.servicos s,
+  (values
+    ('/obras/quadro-barramento.webp', 'Quadro de distribuição com barramento e disjuntores', 1),
+    ('/obras/quadro-protecao.webp', 'Quadro de proteção com medidor', 2)
+  ) as f(url, legenda, ordem)
+where s.titulo = 'Fabricação de Quadros Elétricos' and not exists (select 1 from public.servico_imagens x where x.servico_id = s.id);
 
 -- 4. Projetos Elétricos e BIM
 insert into public.servicos (titulo, descricao, ordem, ativo)
@@ -195,7 +202,9 @@ update public.servicos set
   itens = coalesce(itens, 'Instalação de sistemas fotovoltaicos
 Limpeza dos módulos
 Inspeção e manutenção do sistema
-Monitoramento da geração'),
+Monitoramento da geração
+Sistemas zero grid, sem injetar energia na rede
+Sistemas híbridos com bateria'),
   sinais = coalesce(sinais, 'A geração caiu e a conta voltou a subir
 Os módulos estão sujos
 O inversor mostra erro ou desliga
@@ -206,10 +215,22 @@ where id = 6;
 insert into public.servico_faq (servico_id, pergunta, resposta, ordem)
 select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
   (values
-    ('A limpeza dos módulos faz diferença?', 'Sim. Poeira e sujeira diminuem a luz que chega às células e reduzem a geração. A frequência ideal depende do local.', 1),
-    ('Vocês atendem sistemas instalados por outra empresa?', 'Fale com a nossa equipe e conte como é o seu sistema. Avaliamos a situação e indicamos o que precisa ser feito.', 2)
+    ('O que é um sistema zero grid?', 'É um sistema solar que gera só o que o local consome naquele momento, sem enviar energia para a rede. Um equipamento mede o consumo e ajusta a geração.', 1),
+    ('O que é um sistema híbrido?', 'É o sistema solar que também trabalha com baterias. A energia guardada pode ser usada à noite ou quando falta luz, nas cargas previstas no projeto.', 2),
+    ('A limpeza dos módulos faz diferença?', 'Sim. Poeira e sujeira diminuem a luz que chega às células e reduzem a geração. A frequência ideal depende do local.', 3),
+    ('Vocês atendem sistemas instalados por outra empresa?', 'Fale com a nossa equipe e conte como é o seu sistema. Avaliamos a situação e indicamos o que precisa ser feito.', 4)
   ) as f(pergunta, resposta, ordem)
 where s.id = 6 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+insert into public.servico_imagens (servico_id, imagem_url, legenda, ordem)
+select s.id, f.url, f.legenda, f.ordem from public.servicos s,
+  (values
+    ('/obras/telhado-metalico.webp', 'Sistema fotovoltaico em telhado metálico', 1),
+    ('/obras/inversor-quadro.webp', 'Inversor e quadro de proteção de um sistema zero grid', 2),
+    ('/obras/epm-zero-grid.webp', 'EPM: o equipamento que controla a injeção de energia na rede', 3),
+    ('/obras/medidor-tc.webp', 'Medidor inteligente e transformadores de corrente', 4),
+    ('/obras/telhado-ceramico.webp', 'Sistema fotovoltaico em telhado cerâmico', 5)
+  ) as f(url, legenda, ordem)
+where s.id = 6 and not exists (select 1 from public.servico_imagens x where x.servico_id = s.id);
 
 -- 9. Eficiência Energética e Automação
 update public.servicos set
@@ -254,6 +275,12 @@ select s.id, f.pergunta, f.resposta, f.ordem from public.servicos s,
     ('Posso carregar o carro em uma tomada comum?', 'O recomendado é um circuito exclusivo, dimensionado para a recarga, que mantém corrente alta por muitas horas.', 2)
   ) as f(pergunta, resposta, ordem)
 where s.id = 8 and not exists (select 1 from public.servico_faq x where x.servico_id = s.id);
+insert into public.servico_imagens (servico_id, imagem_url, legenda, ordem)
+select s.id, f.url, f.legenda, f.ordem from public.servicos s,
+  (values
+    ('/obras/carregador-veicular.webp', 'Carregador veicular instalado, com quadro de proteção próprio', 1)
+  ) as f(url, legenda, ordem)
+where s.id = 8 and not exists (select 1 from public.servico_imagens x where x.servico_id = s.id);
 
 -- 11. Gestão de Energia com BESS
 update public.servicos set
@@ -280,5 +307,6 @@ where s.id = 9 and not exists (select 1 from public.servico_faq x where x.servic
 commit;
 
 select s.ordem, s.titulo, s.ativo, s.itens is not null as tem_itens,
-       (select count(*) from public.servico_faq f where f.servico_id = s.id) as perguntas
+       (select count(*) from public.servico_faq f where f.servico_id = s.id) as perguntas,
+       (select count(*) from public.servico_imagens i where i.servico_id = s.id) as fotos
   from public.servicos s order by s.ordem;
