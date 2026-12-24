@@ -5,6 +5,14 @@
 -- =====================================================================
 begin;
 
+-- Acerta os contadores de id (linhas antigas foram criadas com id fixo e o
+-- próximo id automático repetia um existente: erro "duplicate key")
+select setval(pg_get_serial_sequence('public.' || t, 'id'), m)
+  from (select 'servicos' as t, max(id) as m from public.servicos
+        union all select 'servico_faq', max(id) from public.servico_faq
+        union all select 'servico_imagens', max(id) from public.servico_imagens) x
+ where m is not null;
+
 alter table public.servicos add column if not exists itens    text;  -- "O que fazemos" (um item por linha)
 alter table public.servicos add column if not exists sinais   text;  -- "Quando chamar a MATSSA"
 alter table public.servicos add column if not exists entregas text;  -- "O que você recebe"
