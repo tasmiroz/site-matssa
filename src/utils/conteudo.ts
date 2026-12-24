@@ -83,6 +83,7 @@ export const SECOES: Secao[] = [
     ancora: 'sobre',
     campos: [
       { chave: 'titulo', rotulo: 'Título da seção', padrao: 'Quem já atendemos' },
+      { chave: 'final', rotulo: 'Último cartão da lista', dica: 'Aparece depois do último cliente.', padrao: 'Entre outros' },
     ],
   },
   {
@@ -153,6 +154,7 @@ export type CampoConfig = { chave: string; rotulo: string; dica?: string; tipo?:
 
 export const CAMPOS_CONTATO: CampoConfig[] = [
   { chave: 'whatsapp', rotulo: 'WhatsApp / telefone', tipo: 'numero', dica: 'Com 55 e DDD, só números. É usado no botão do WhatsApp, no formulário de orçamento e no rodapé.', placeholder: '5586999999999' },
+  { chave: 'telefone_escritorio', rotulo: 'Telefone do escritório (opcional)', tipo: 'numero', dica: 'Com 55 e DDD, só números. Aparece na seção de contato e no rodapé. Se ficar vazio, não aparece.', placeholder: '5586999999999' },
   { chave: 'email_contato', rotulo: 'Email de contato', placeholder: 'contato@matssa.com.br' },
   { chave: 'endereco', rotulo: 'Endereço', placeholder: 'Rua, número - Bairro, Cidade/UF' },
   { chave: 'cnpj', rotulo: 'CNPJ', placeholder: '00.000.000/0000-00' },

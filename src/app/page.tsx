@@ -5,7 +5,7 @@ import OrcamentoModal from '@/components/OrcamentoModal'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import { EdicaoProvider, Editavel } from '@/components/edicao/Edicao'
-import { formatarTelefone, linkWhatsapp } from '@/utils/contato'
+import { formatarTelefone, linkLigar, linkWhatsapp } from '@/utils/contato'
 import { IconeServico } from '@/utils/icone-servico'
 import { imagemIlustrativa } from '@/utils/imagem-servico'
 import { infoCampo, NUM_DIFERENCIAIS } from '@/utils/conteudo'
@@ -159,6 +159,9 @@ export default async function Home() {
                       {empresa.descricao && <p className="text-gray-600 text-sm mt-1">{empresa.descricao}</p>}
                     </li>
                   ))}
+                  <li className="p-4 md:p-6 rounded-xl border border-dashed border-gray-300 flex items-center justify-center text-center min-h-40">
+                    <p className="font-bold text-matssa-azul text-lg md:text-2xl leading-tight">{T('empresas', 'final')}</p>
+                  </li>
                 </ul>
               </div>
             )}
@@ -198,7 +201,7 @@ export default async function Home() {
               <p className="text-blue-50 text-lg max-w-2xl mx-auto">{T('contato', 'subtitulo')}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+            <div className={`grid grid-cols-1 gap-6 mx-auto mb-12 ${contato.escritorio ? 'md:grid-cols-2 lg:grid-cols-4 max-w-6xl' : 'md:grid-cols-3 max-w-4xl'}`}>
               <a href={`mailto:${contato.email}`} className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 text-center hover:bg-white/15 transition-all">
                 <div className="w-14 h-14 bg-matssa-verde rounded-full flex items-center justify-center mx-auto mb-4 text-matssa-noite">
                   <Mail className="w-7 h-7" />
@@ -215,6 +218,16 @@ export default async function Home() {
                 <p className="text-white font-semibold">{formatarTelefone(contato.whatsapp)}</p>
                 <p className="text-blue-50 text-sm">{T('contato', 'telefone_texto')}</p>
               </a>
+
+              {contato.escritorio && (
+                <a href={linkLigar(contato.escritorio)} className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 text-center hover:bg-white/15 transition-all">
+                  <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-matssa-azul">
+                    <Building2 className="w-7 h-7" />
+                  </div>
+                  <h4 className="text-white font-bold mb-2">Escritório</h4>
+                  <p className="text-white font-semibold">{formatarTelefone(contato.escritorio)}</p>
+                </a>
+              )}
 
               <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 text-center">
                 <div className="w-14 h-14 bg-matssa-verde rounded-full flex items-center justify-center mx-auto mb-4 text-matssa-noite">

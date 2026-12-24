@@ -37,6 +37,8 @@ export default function AbaContatos({ supabase, onSujoChange }: { supabase: Supa
   const validar = (): string | null => {
     const w = (valores.whatsapp || "").replace(/\D/g, "");
     if (w && (w.length < 12 || w.length > 13 || !w.startsWith("55"))) return "WhatsApp: use 55 + DDD + número, ex.: 5586999205088.";
+    const t = (valores.telefone_escritorio || "").replace(/\D/g, "");
+    if (t && (t.length < 12 || t.length > 13 || !t.startsWith("55"))) return "Telefone do escritório: use 55 + DDD + número, ex.: 5586999205088.";
     if (valores.email_contato && !/^\S+@\S+\.\S+$/.test(valores.email_contato)) return "Email inválido.";
     if (valores.instagram && !/^https?:\/\//.test(valores.instagram)) return "Instagram: cole o endereço completo, começando com https://";
     return null;

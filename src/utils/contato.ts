@@ -1,6 +1,7 @@
 // Contatos da empresa: valores do painel (tabela config_empresa) com estes de reserva
 export const CONTATO_PADRAO = {
   whatsapp: "5586999205088",
+  escritorio: "",
   email: "matssaengenharia@gmail.com",
   endereco: "Av. Cel. Costa Araújo, 1617 - Bairro Fátima, Teresina/PI",
   cnpj: "44.286.191/0001-75",
@@ -13,6 +14,7 @@ export function montarContato(config: Record<string, string | undefined>): Conta
   const whatsapp = (config.whatsapp || "").replace(/\D/g, "") || CONTATO_PADRAO.whatsapp;
   return {
     whatsapp,
+    escritorio: (config.telefone_escritorio || "").replace(/\D/g, ""),
     email: config.email_contato || CONTATO_PADRAO.email,
     endereco: config.endereco || CONTATO_PADRAO.endereco,
     cnpj: config.cnpj || CONTATO_PADRAO.cnpj,
@@ -27,6 +29,8 @@ export function formatarTelefone(numero: string): string {
   if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
   return numero;
 }
+
+export const linkLigar = (numero: string) => `tel:+${numero}`;
 
 export const linkWhatsapp = (numero: string, texto?: string) =>
   `https://wa.me/${numero}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;

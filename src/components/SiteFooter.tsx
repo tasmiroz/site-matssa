@@ -1,5 +1,5 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import { formatarTelefone, linkWhatsapp, type Contato } from "@/utils/contato";
+import { Building2, Mail, Phone, MapPin } from "lucide-react";
+import { formatarTelefone, linkLigar, linkWhatsapp, type Contato } from "@/utils/contato";
 
 const Instagram = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -37,6 +37,13 @@ export default function SiteFooter({ contato, texto, responsavel }: { contato: C
                   <Phone className="w-4 h-4 flex-shrink-0 text-matssa-verde" /> {formatarTelefone(contato.whatsapp)}
                 </a>
               </li>
+              {contato.escritorio && (
+                <li>
+                  <a href={linkLigar(contato.escritorio)} className="flex items-center gap-3 hover:text-matssa-verde">
+                    <Building2 className="w-4 h-4 flex-shrink-0 text-matssa-verde" /> {formatarTelefone(contato.escritorio)} (escritório)
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
           <div>
