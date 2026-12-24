@@ -144,16 +144,22 @@ export default async function Home() {
             {empresasData && empresasData.length > 0 && (
               <div className="mt-12">
                 <h3 className="text-3xl font-bold text-matssa-azul text-center mb-12">{T('empresas', 'titulo')}</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <ul className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                   {empresasData.map((empresa) => (
-                    <div key={empresa.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={empresa.logo_url} alt={empresa.nome} loading="lazy" className="w-24 h-24 object-contain mb-4 bg-gray-50 p-2 rounded-lg" />
-                      <h4 className="font-bold text-matssa-azul mb-2">{empresa.nome}</h4>
-                      <p className="text-gray-600 text-sm">{empresa.descricao}</p>
-                    </div>
+                    <li key={empresa.id} className="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-gray-100 text-center flex flex-col items-center justify-center min-h-40">
+                      {empresa.logo_url ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={empresa.logo_url} alt="" loading="lazy" className="h-20 w-full object-contain mb-3" />
+                          <p className="font-semibold text-gray-700 text-sm">{empresa.nome}</p>
+                        </>
+                      ) : (
+                        <p className="font-bold text-matssa-azul text-lg md:text-2xl leading-tight">{empresa.nome}</p>
+                      )}
+                      {empresa.descricao && <p className="text-gray-600 text-sm mt-1">{empresa.descricao}</p>}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
           </div>
@@ -223,7 +229,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <SiteFooter contato={contato} texto={T('rodape', 'texto')} />
+        <SiteFooter contato={contato} texto={T('rodape', 'texto')} responsavel={T('rodape', 'responsavel')} />
 
         {/* Botão flutuante do WhatsApp */}
         <a

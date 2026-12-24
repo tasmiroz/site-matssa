@@ -192,7 +192,7 @@ export default async function ServicoPage({ params }: Params) {
           )}
         </div>
       </main>
-      <SiteFooter contato={contato} texto={textos.rodape_texto} />
+      <SiteFooter contato={contato} texto={textos.rodape_texto} responsavel={textos.rodape_responsavel} />
     </>
   )
 }

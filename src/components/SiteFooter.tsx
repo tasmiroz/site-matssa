@@ -9,7 +9,7 @@ const Instagram = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export default function SiteFooter({ contato, texto }: { contato: Contato; texto: React.ReactNode }) {
+export default function SiteFooter({ contato, texto, responsavel }: { contato: Contato; texto: React.ReactNode; responsavel: React.ReactNode }) {
   return (
     <footer className="bg-matssa-noite text-gray-300 py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,6 +48,7 @@ export default function SiteFooter({ contato, texto }: { contato: Contato; texto
           </div>
         </div>
         <div className="border-t border-white/10 pt-8 text-center text-sm text-matssa-cinza">
+          <p className="mb-2 text-gray-300">{responsavel}</p>
           <p>&copy; {new Date().getFullYear()} MATSSA Soluções Sustentáveis. Todos os direitos reservados.</p>
         </div>
       </div>

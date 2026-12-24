@@ -82,7 +82,7 @@ export const SECOES: Secao[] = [
     descricao: 'Título acima dos logos dos clientes. As empresas em si ficam na aba "Empresas".',
     ancora: 'sobre',
     campos: [
-      { chave: 'titulo', rotulo: 'Título da seção', padrao: 'Empresas que Confiam em Nós' },
+      { chave: 'titulo', rotulo: 'Título da seção', padrao: 'Quem já atendemos' },
     ],
   },
   {
@@ -106,7 +106,7 @@ export const SECOES: Secao[] = [
     ancora: 'contato',
     campos: [
       { chave: 'titulo', rotulo: 'Título', padrao: 'Quer uma empresa que continua com você depois da obra?' },
-      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Agende uma visita técnica gratuita e conheça a equipe da MATSSA.' },
+      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Peça seu orçamento ou agende uma visita técnica gratuita. Respondemos em até 1 dia útil.' },
       { chave: 'telefone_texto', rotulo: 'Frase no cartão do telefone', padrao: 'Atendimento 24h para emergências' },
     ],
   },
@@ -117,6 +117,7 @@ export const SECOES: Secao[] = [
     ancora: 'contato',
     campos: [
       { chave: 'texto', rotulo: 'Frase abaixo do logo', tipo: 'texto', padrao: 'Engenharia elétrica e energia sustentável, com equipes próprias, sede própria e pós-venda de verdade.' },
+      { chave: 'responsavel', rotulo: 'Responsável técnico', dica: 'Nome, registro no CREA e RNP.', padrao: 'Responsável técnico: Eng. Eletricista Marlony Tasmiro · CREA-PI 34190 · RNP 1918073090' },
     ],
   },
 ]

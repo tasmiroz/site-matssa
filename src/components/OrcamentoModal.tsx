@@ -158,6 +158,7 @@ export default function OrcamentoModal({ whatsapp, email, servicos, servicoInici
                   <Send className="w-5 h-5" />
                   Enviar Solicitação
                 </button>
+                <p className="text-center text-sm text-gray-600">Respondemos em até 1 dia útil.</p>
               </form>
             )}
           </div>
