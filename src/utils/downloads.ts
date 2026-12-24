@@ -15,7 +15,7 @@ export const DOWNLOADS: ArquivoDownload[] = [
     descricao: 'Conheça nossa equipe, os serviços, as obras realizadas e os clientes que já atendemos.',
     arquivo: '/downloads/portfolio-matssa.pdf',
     nomeAoBaixar: 'Portfolio-MATSSA.pdf',
-    detalhes: 'PDF, 12 páginas, 3 MB',
+    detalhes: 'PDF, 16 páginas, 5,5 MB',
     capa: '/downloads/capa-portfolio.webp',
   },
 ]
