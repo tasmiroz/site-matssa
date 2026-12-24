@@ -19,12 +19,12 @@ export type Secao = {
 }
 
 const diferenciaisPadrao: [string, string][] = [
-  ['Redução de Custos', 'Geração solar, BESS e eficiência energética reduzem sua conta em até 98%.'],
-  ['Segurança e Conformidade', 'Todos os serviços seguem normas técnicas (NBR 5410, 5419) com laudos.'],
-  ['Manutenção Preventiva', 'Planos personalizados que evitam paradas inesperadas e aumentam a vida útil.'],
-  ['Gestão Inteligente', 'Correção de reativo, horário de ponta com BESS e redução de demanda.'],
-  ['Valorização do Imóvel', 'Condomínios com eficiência energética se destacam no mercado.'],
-  ['Laudos e Documentação', 'Emissão de laudos técnicos completos para subestações, SPDA e mais.'],
+  ['Equipes Próprias', 'Quem faz o serviço é a equipe da MATSSA. Você sabe quem entra no seu prédio e quem responde pelo trabalho.'],
+  ['Excelente Pós-Venda', 'Não sumimos depois da entrega: continuamos disponíveis para tirar dúvidas, ajustar e dar manutenção.'],
+  ['Sede Própria', 'Temos endereço e estrutura própria em Teresina. Você sabe onde nos encontrar.'],
+  ['Obra Acompanhada', 'Clientes com acesso veem o andamento da obra aqui no site, sem precisar ligar para perguntar.'],
+  ['Laudos com ART', 'Laudos técnicos emitidos com ART, o documento que identifica o profissional responsável.'],
+  ['Segurança e Normas', 'Trabalhamos conforme as normas técnicas, como a NBR 5410 (instalações elétricas) e a NBR 5419 (para-raios).'],
 ]
 
 export const SECOES: Secao[] = [
@@ -35,10 +35,14 @@ export const SECOES: Secao[] = [
     ancora: 'inicio',
     campos: [
       { chave: 'tag', rotulo: 'Etiqueta acima do título', dica: 'Frase curta dentro do balão, por cima do título principal.', padrao: 'Soluções completas para condomínios, empresas e indústrias' },
-      { chave: 'titulo', rotulo: 'Título principal', padrao: 'Energia que economiza e valoriza' },
-      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Manutenção elétrica, eficiência energética e gestão inteligente para o seu patrimônio.' },
-      { chave: 'economia_numero', rotulo: 'Número de economia', dica: 'Só o número, sem o símbolo %. Ex.: 98', padrao: '98' },
-      { chave: 'economia_texto', rotulo: 'Texto ao lado do número', padrao: 'de economia na conta de energia' },
+      { chave: 'titulo', rotulo: 'Título principal', padrao: 'Engenharia elétrica com equipe própria e pós-venda de verdade' },
+      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Projeto, instalação, manutenção e laudos para condomínios, empresas e indústrias, com quem continua ao seu lado depois da entrega.' },
+      { chave: 'destaque1_titulo', rotulo: 'Destaque 1 - título', padrao: 'Equipes próprias' },
+      { chave: 'destaque1_texto', rotulo: 'Destaque 1 - texto', padrao: 'Profissionais da MATSSA em cada obra' },
+      { chave: 'destaque2_titulo', rotulo: 'Destaque 2 - título', padrao: 'Excelente pós-venda' },
+      { chave: 'destaque2_texto', rotulo: 'Destaque 2 - texto', padrao: 'Suporte que continua depois da entrega' },
+      { chave: 'destaque3_titulo', rotulo: 'Destaque 3 - título', padrao: 'Sede própria' },
+      { chave: 'destaque3_texto', rotulo: 'Destaque 3 - texto', padrao: 'Estrutura própria em Teresina/PI' },
       { chave: 'botao_orcamento', rotulo: 'Texto do botão de orçamento', padrao: 'Solicitar Orçamento' },
       { chave: 'botao_servicos', rotulo: 'Texto do botão de serviços', padrao: 'Conhecer Serviços' },
     ],
@@ -63,13 +67,13 @@ export const SECOES: Secao[] = [
       { chave: 'titulo_secao', rotulo: 'Título pequeno (verde, em maiúsculas)', padrao: 'Sobre a MATSSA' },
       { chave: 'subtitulo_secao', rotulo: 'Título da seção', padrao: 'Conheça nossa história e valores' },
       { chave: 'historia_titulo', rotulo: 'Cartão 1 - título', padrao: 'Nossa História' },
-      { chave: 'historia_texto', rotulo: 'Cartão 1 - texto', tipo: 'texto', padrao: 'A MATSSA nasceu da paixão por energia eficiente e sustentável, tornando-se referência no mercado.' },
+      { chave: 'historia_texto', rotulo: 'Cartão 1 - texto', tipo: 'texto', padrao: 'A MATSSA Soluções Sustentáveis nasceu em Teresina para cuidar da energia de condomínios, empresas e indústrias. Hoje trabalhamos com equipes próprias e sede própria, onde projetamos, fabricamos quadros elétricos e damos suporte aos nossos clientes.' },
       { chave: 'missao_titulo', rotulo: 'Cartão 2 - título', padrao: 'Missão' },
-      { chave: 'missao_texto', rotulo: 'Cartão 2 - texto', tipo: 'texto', padrao: 'Proporcionar soluções energéticas sustentáveis com excelência técnica e atendimento de qualidade.' },
+      { chave: 'missao_texto', rotulo: 'Cartão 2 - texto', tipo: 'texto', padrao: 'Entregar soluções elétricas e de energia seguras e sustentáveis, executadas por equipes próprias, e acompanhar cada cliente também depois da entrega.' },
       { chave: 'visao_titulo', rotulo: 'Cartão 3 - título', padrao: 'Visão' },
-      { chave: 'visao_texto', rotulo: 'Cartão 3 - texto', tipo: 'texto', padrao: 'Ser líder em eficiência energética e manutenção elétrica, destacando-se pela inovação.' },
+      { chave: 'visao_texto', rotulo: 'Cartão 3 - texto', tipo: 'texto', padrao: 'Ser a empresa de engenharia elétrica em que o Piauí mais confia, reconhecida pela qualidade técnica e pelo melhor pós-venda.' },
       { chave: 'valores_titulo', rotulo: 'Cartão 4 - título', padrao: 'Valores' },
-      { chave: 'valores_texto', rotulo: 'Cartão 4 - texto', tipo: 'texto', padrao: 'Comprometimento, inovação, sustentabilidade, ética e foco total no cliente.' },
+      { chave: 'valores_texto', rotulo: 'Cartão 4 - texto', tipo: 'texto', padrao: 'Compromisso com o cliente do orçamento ao pós-venda. Segurança em primeiro lugar. Qualidade técnica. Ética e transparência. Respeito e valorização da nossa equipe. Sustentabilidade.' },
     ],
   },
   {
@@ -88,7 +92,7 @@ export const SECOES: Secao[] = [
     ancora: 'diferenciais',
     campos: [
       { chave: 'titulo_pequeno', rotulo: 'Título pequeno (verde, em maiúsculas)', padrao: 'Por que a MATSSA?' },
-      { chave: 'titulo_principal', rotulo: 'Título da seção', padrao: 'Vantagens que fazem a diferença' },
+      { chave: 'titulo_principal', rotulo: 'Título da seção', padrao: 'O que você pode esperar de nós' },
       ...diferenciaisPadrao.flatMap(([titulo, texto], i): Campo[] => [
         { chave: `item${i + 1}_titulo`, rotulo: `Diferencial ${i + 1} - título`, padrao: titulo },
         { chave: `item${i + 1}_texto`, rotulo: `Diferencial ${i + 1} - texto`, tipo: 'texto', padrao: texto },
@@ -101,8 +105,8 @@ export const SECOES: Secao[] = [
     descricao: 'A faixa colorida no fim da página. Email, telefone e endereço ficam na aba "Contatos".',
     ancora: 'contato',
     campos: [
-      { chave: 'titulo', rotulo: 'Título', padrao: 'Pronto para economizar até 98% na sua conta de energia?' },
-      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Agende uma visita técnica gratuita e descubra como a MATSSA pode transformar a eficiência do seu patrimônio.' },
+      { chave: 'titulo', rotulo: 'Título', padrao: 'Quer uma empresa que continua com você depois da obra?' },
+      { chave: 'subtitulo', rotulo: 'Texto abaixo do título', tipo: 'texto', padrao: 'Agende uma visita técnica gratuita e conheça a equipe da MATSSA.' },
       { chave: 'telefone_texto', rotulo: 'Frase no cartão do telefone', padrao: 'Atendimento 24h para emergências' },
     ],
   },
@@ -112,7 +116,7 @@ export const SECOES: Secao[] = [
     descricao: 'A parte escura no fim de todas as páginas.',
     ancora: 'contato',
     campos: [
-      { chave: 'texto', rotulo: 'Frase abaixo do logo', tipo: 'texto', padrao: 'Energia que economiza e valoriza. Soluções completas em eficiência energética e manutenção elétrica.' },
+      { chave: 'texto', rotulo: 'Frase abaixo do logo', tipo: 'texto', padrao: 'Engenharia elétrica e energia sustentável, com equipes próprias, sede própria e pós-venda de verdade.' },
     ],
   },
 ]

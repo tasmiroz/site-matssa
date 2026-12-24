@@ -2,12 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const descricao =
-  "Manutenção elétrica, energia solar, SPDA e eficiência energética em Teresina/PI. Soluções sustentáveis para condomínios, empresas e indústrias.";
+  "Engenharia elétrica em Teresina/PI com equipes próprias, sede própria e excelente pós-venda. Projetos, laudos, quadros elétricos, energia solar, SPDA e manutenção.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.matssa.com.br"),
   title: {
-    default: "MATSSA Soluções Sustentáveis | Energia que economiza e valoriza",
+    default: "MATSSA Soluções Sustentáveis | Engenharia elétrica em Teresina/PI",
     template: "%s | MATSSA Soluções Sustentáveis",
   },
   description: descricao,

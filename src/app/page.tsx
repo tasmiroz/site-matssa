@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
+import { Mail, Phone, MapPin, ArrowRight, Users, Handshake, Building2 } from 'lucide-react'
 import OrcamentoModal from '@/components/OrcamentoModal'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
@@ -62,12 +62,17 @@ export default async function Home() {
 
             <p className="text-lg md:text-xl text-blue-50/90 max-w-3xl mx-auto mb-10 leading-relaxed">{T('hero', 'subtitulo')}</p>
 
-            <div className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-6 py-4 mb-10 shadow-2xl">
-              <span className="text-5xl font-extrabold text-matssa-verde leading-none whitespace-nowrap">
-                {T('hero', 'economia_numero')}%
-              </span>
-              <span className="text-left text-white font-semibold leading-snug max-w-[12rem]">{T('hero', 'economia_texto')}</span>
-            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-10 text-left">
+              {[Users, Handshake, Building2].map((Icone, i) => (
+                <li key={i} className="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+                  <Icone aria-hidden className="w-9 h-9 text-matssa-verde flex-shrink-0" />
+                  <div>
+                    <p className="text-white font-bold text-lg leading-tight">{T('hero', `destaque${i + 1}_titulo`)}</p>
+                    <p className="text-blue-50/90 text-sm mt-1">{T('hero', `destaque${i + 1}_texto`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               {orcamento}
